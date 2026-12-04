@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:background="@color/navy_deep"
+    android:fitsSystemWindows="true">
+
+    <!-- ═══ LEFT: Board Panel ═══ -->
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="3"
+        android:padding="@dimen/spacing_md">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_glass_panel"
+            android:padding="@dimen/spacing_sm"
+            android:elevation="@dimen/board_panel_elevation">
+
+            <com.example.game.BoardView
+                android:id="@+id/boardView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="yes"
+                android:contentDescription="Game board" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <!-- ═══ RIGHT: Sidebar ═══ -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="2"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_md">
+
+            <!-- Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="@dimen/spacing_md">
+
+                <!-- Logo -->
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:src="@drawable/ic_logo"
+                    android:contentDescription="@string/logo_desc"
+                    android:layout_marginEnd="@dimen/spacing_xs" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/app_name"
+                    android:textColor="@color/brass_light"
+                    android:textSize="@dimen/text_title"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/space_grotesk" />
+
+                <ImageButton
+                    android:id="@+id/btnUndo"
+                    android:layout_width="@dimen/icon_button_size"
+                    android:layout_height="@dimen/icon_button_size"
+                    android:src="@drawable/ic_undo"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/undo"
+                    android:layout_marginEnd="@dimen/spacing_sm"
+                    android:focusable="true" />
+
+                <ImageButton
+                    android:id="@+id/btnRestart"
+                    android:layout_width="@dimen/icon_button_size"
+                    android:layout_height="@dimen/icon_button_size"
+                    android:src="@drawable/ic_restart"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/restart"
+                    android:focusable="true" />
+            </LinearLayout>
+
+            <!-- Player 1 Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardPlayer1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_sm"
+                app:cardBackgroundColor="@color/navy_surface"
+                app:cardCornerRadius="@dimen/radius_md"
+                app:strokeColor="@color/panel_border"
+                app:strokeWidth="@dimen/panel_border_width"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/spacing_md"
+                    android:gravity="center_vertical">
+
+                    <View
+                        android:layout_width="12dp"
+                        android:layout_height="12dp"
+                        android:background="@drawable/bg_turn_badge"
+                        android:backgroundTint="@color/coral_red"
+                        android:layout_marginEnd="@dimen/spacing_sm" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/player_1"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_body"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/space_grotesk" />
+
+                        <TextView
+                            android:id="@+id/tvP1Captured"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Captured: 0"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="@dimen/text_caption"
+                            android:fontFamily="@font/dm_sans" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/badgeP1Turn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/turn_label"
+                        android:textColor="@color/navy_deep"
+                        android:textSize="@dimen/text_badge"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/space_grotesk"
+                        android:background="@drawable/bg_turn_badge"
+                        android:backgroundTint="@color/brass_primary"
+                        android:paddingHorizontal="@dimen/spacing_sm"
+                        android:paddingVertical="2dp"
+                        android:visibility="visible" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Player 2 Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardPlayer2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_md"
+                app:cardBackgroundColor="@color/navy_surface"
+                app:cardCornerRadius="@dimen/radius_md"
+                app:strokeColor="@color/panel_border"
+                app:strokeWidth="@dimen/panel_border_width"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/spacing_md"
+                    android:gravity="center_vertical">
+
+                    <View
+                        android:layout_width="12dp"
+                        android:layout_height="12dp"
+                        android:background="@drawable/bg_turn_badge"
+                        android:backgroundTint="@color/cyan_teal"
+                        android:layout_marginEnd="@dimen/spacing_sm" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/player_2"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_body"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/space_grotesk" />
+
+                        <TextView
+                            android:id="@+id/tvP2Captured"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Captured: 0"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="@dimen/text_caption"
+                            android:fontFamily="@font/dm_sans" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/badgeP2Turn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/turn_label"
+                        android:textColor="@color/navy_deep"
+                        android:textSize="@dimen/text_badge"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/space_grotesk"
+                        android:background="@drawable/bg_turn_badge"
+                        android:backgroundTint="@color/brass_primary"
+                        android:paddingHorizontal="@dimen/spacing_sm"
+                        android:paddingVertical="2dp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Turn Info (game over) -->
+            <TextView
+                android:id="@+id/turnInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:textColor="@color/brass_light"
+                android:textSize="@dimen/text_heading"
+                android:textStyle="bold"
+                android:fontFamily="@font/space_grotesk"
+                android:visibility="gone"
+                tools:text="Player 1 Wins!" />
+
+            <!-- Captured Info (hidden compat) -->
+            <TextView
+                android:id="@+id/capturedInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+            <!-- End Turn Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/endTurnButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/end_turn"
+                android:textColor="@color/navy_deep"
+                android:textStyle="bold"
+                android:fontFamily="@font/space_grotesk"
+                app:backgroundTint="@color/brass_primary"
+                app:cornerRadius="@dimen/radius_xl"
+                android:paddingVertical="@dimen/spacing_sm"
+                android:visibility="gone"
+                android:focusable="true"
+                android:layout_marginBottom="@dimen/spacing_md" />
+
+            <!-- Accessibility announcement -->
+            <TextView
+                android:id="@+id/turnAnnouncement"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:accessibilityLiveRegion="polite"
+                android:importantForAccessibility="yes" />
+
+            <!-- ═══ How to Play ═══ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_glass_panel"
+                android:padding="@dimen/spacing_md">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/how_to_play"
+                    android:textColor="@color/brass_light"
+                    android:textSize="@dimen/text_heading"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/space_grotesk"
+                    android:layout_marginBottom="@dimen/spacing_sm" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/how_to_play_body"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/text_caption"
+                    android:fontFamily="@font/dm_sans"
+                    android:lineSpacingMultiplier="1.4" />
+            </LinearLayout>
+
+            <!-- ═══ AdMob Banner Ad View ═══ -->
+            <com.google.android.gms.ads.AdView
+                android:id="@+id/adView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/spacing_md"
+                app:adSize="BANNER"
+                app:adUnitId="ca-app-pub-3940256099942544/6300978111" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

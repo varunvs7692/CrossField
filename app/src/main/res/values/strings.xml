@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CrossField</string>
+    <string name="player_1">Player 1</string>
+    <string name="player_2">Player 2</string>
+    <string name="turn_label">Turn</string>
+    <string name="captured_label">Captured: %1$d</string>
+    <string name="player_turn">%1$s\'s Turn</string>
+    <string name="player_wins">%1$s Wins!</string>
+    <string name="game_over_reason">Game Over: %1$s</string>
+    <string name="undo">Undo</string>
+    <string name="restart">Restart</string>
+    <string name="end_turn">End Turn</string>
+    <string name="how_to_play">How to Play</string>
+    <string name="how_to_play_body">CrossField is a strategic board game based on the traditional Indian game Lau Kata Kati.\n\n• Each player starts with 9 soldiers.\n• Tap one of your pieces, then tap a valid adjacent empty node to move.\n• Jump over an opponent\'s piece to capture it (like checkers).\n• Chain jumps are allowed — keep capturing in a single turn!\n• The player who captures all opponent pieces (or blocks all their moves) wins.</string>
+    <string name="ai_label">AI</string>
+    <string name="ai_thinking">AI is thinking...</string>
+    <string name="board_node_empty">Empty point at row %1$d, column %2$d</string>
+    <string name="board_node_player">%1$s soldier at row %2$d, column %3$d</string>
+    <string name="turn_announcement">It is now %1$s\'s turn</string>
+    <string name="logo_desc">CrossField logo</string>
+    <string name="play_vs_human">Play vs Human</string>
+    <string name="play_vs_bot">Play vs Bot</string>
+    <string name="select_difficulty">Select Difficulty</string>
+    <string name="easy">Easy</string>
+    <string name="medium">Medium</string>
+    <string name="remove_ads">Remove Ads</string>
+    <string name="ads_removed">Ads Removed</string>
+    <string name="watch_ad_for_undo">Watch Ad for Free Undo</string>
+    <string name="reward_earned_undo">Earned +1 Free Undo!</string>
+</resources>

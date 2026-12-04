@@ -1,0 +1,10 @@
+# Keep the entire package to prevent JNI and reflection issues
+-keep class com.example.game.** { *; }
+
+# Keep all native methods and their classes
+-keepclasseswithmembernames class * {
+    native <methods>;
+}
+
+# Preserve Line Numbers for better crash reports (optional but helpful)
+-keepattributes SourceFile,LineNumberTable

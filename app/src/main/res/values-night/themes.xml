@@ -1,0 +1,24 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Force dark "Ink & Brass" theme with Material 3 -->
+    <style name="Theme.Game" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/brass_primary</item>
+        <item name="colorOnPrimary">@color/navy_deep</item>
+        <item name="colorPrimaryContainer">@color/navy_surface</item>
+        <item name="colorOnPrimaryContainer">@color/brass_light</item>
+
+        <item name="colorSecondary">@color/cyan_teal</item>
+        <item name="colorOnSecondary">@color/navy_deep</item>
+
+        <item name="colorSurface">@color/navy_surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/navy_elevated</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+
+        <item name="android:colorBackground">@color/navy_deep</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+
+        <item name="android:statusBarColor">@color/navy_deep</item>
+        <item name="android:navigationBarColor">@color/navy_deep</item>
+        <item name="android:windowBackground">@color/navy_deep</item>
+    </style>
+</resources>

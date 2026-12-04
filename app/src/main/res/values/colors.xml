@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ink & Brass — Base -->
+    <color name="navy_deep">#FF0B1426</color>
+    <color name="navy_surface">#FF121E38</color>
+    <color name="navy_elevated">#FF1A2A4A</color>
+
+    <!-- Brass accents -->
+    <color name="brass_primary">#FFC5A55A</color>
+    <color name="brass_light">#FFE8D5A3</color>
+    <color name="brass_dark">#FF9A7B3A</color>
+
+    <!-- Player colors -->
+    <color name="coral_red">#FFE85D4A</color>
+    <color name="coral_red_dim">#80E85D4A</color>
+    <color name="cyan_teal">#FF3DD6D0</color>
+    <color name="cyan_teal_dim">#803DD6D0</color>
+
+    <!-- Feedback -->
+    <color name="glow_yellow">#FFFFD54F</color>
+    <color name="glow_green">#FF69F0AE</color>
+    <color name="halo_soft">#33FFD54F</color>
+    <color name="move_trail">#44C5A55A</color>
+
+    <!-- Overlays -->
+    <color name="dim_overlay">#80000000</color>
+    <color name="panel_border">#33C5A55A</color>
+    <color name="panel_fill">#CC121E38</color>
+
+    <!-- Text -->
+    <color name="text_primary">#FFF0EAD6</color>
+    <color name="text_secondary">#99F0EAD6</color>
+
+    <!-- Legacy compat (keep for Material) -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
